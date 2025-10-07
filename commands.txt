@@ -1,0 +1,56 @@
+# Reset (software)
+command 0x01
+delay 10
+
+# Sleep out
+command 0x11
+delay 120
+
+# 16bpp RGB565
+command 0x3A 0x55
+
+# Memory access control (rotation + RGB/BGR). Start neutral (adjust later if needed).
+command 0x36 0x00
+
+# Porch setting
+command 0xB2 0x0C 0x0C 0x00 0x33 0x33
+
+# Gate control
+command 0xB7 0x35
+
+# VCOM setting
+command 0xBB 0x1F
+
+# LCM control
+command 0xC0 0x2C
+
+# Enable VDV/VRH cmd2
+command 0xC2 0x01
+
+# VRH set
+command 0xC3 0x0B
+
+# VDV set
+command 0xC4 0x20
+
+# Frame rate control in normal mode
+command 0xC6 0x0F
+
+# Power control
+command 0xD0 0xA4 0xA1
+
+# (Optional) inversion on helps some panels
+# command 0x21
+
+# Normal display mode on
+command 0x13
+delay 10
+
+# Define full address window 0..319 (X), 0..239 (Y)
+command 0x2A 0x00 0x00 0x01 0x3F
+command 0x2B 0x00 0x00 0x00 0xEF
+
+# Display on
+command 0x29
+delay 20
+
